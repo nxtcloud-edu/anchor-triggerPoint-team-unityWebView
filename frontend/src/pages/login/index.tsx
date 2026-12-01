@@ -30,7 +30,8 @@ const LoginPage = () => {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    void run(() => login({ username, password }));
+    // 휴대폰 자판이 추천 단어 뒤에 붙이는 공백 때문에 아이디가 틀리지 않도록 앞뒤 공백을 지운다
+    void run(() => login({ username: username.trim(), password }));
   };
 
   const inputClass = 'w-full rounded-lg border border-border-default bg-bg-surface px-3 py-2';
@@ -55,6 +56,10 @@ const LoginPage = () => {
             value={username}
             onChange={e => setUsername(e.target.value)}
             autoFocus
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            autoComplete="username"
           />
         </label>
         <label className="flex flex-col gap-1 text-xs text-text-secondary">
@@ -62,6 +67,7 @@ const LoginPage = () => {
           <input
             className={inputClass}
             type="password"
+            autoComplete="current-password"
             value={password}
             onChange={e => setPassword(e.target.value)}
           />
